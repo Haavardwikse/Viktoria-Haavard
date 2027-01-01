@@ -13,7 +13,6 @@
 
   --brod: "Cormorant Garamond", "Times New Roman", Georgia, serif;
   --skrift: "Pinyon Script", "Snell Roundhand", cursive;
-  --logo: "Great Vibes", "Pinyon Script", cursive;
 
   --bredde: 1160px;
   --skygge: 0 18px 40px -22px rgba(46, 43, 38, .35);
@@ -127,14 +126,13 @@ a.snart { cursor: not-allowed; opacity: .55; }
 .toppmeny.fast { background: var(--krem); color: var(--tekst); text-shadow: none; box-shadow: 0 6px 24px -18px rgba(0,0,0,.5); }
 
 .logo-lenke { display: inline-flex; text-decoration: none; position: relative; z-index: 2; }
-.logo { width: 4.4rem; height: 4.4rem; overflow: visible; transition: transform .35s ease; }
-.logo text { font-family: var(--logo); font-size: 66px; }
-.logo .logo-v { fill: var(--gull); }
-.logo .logo-h { fill: currentColor; }
-.toppmeny:not(.fast) .logo { filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
-.toppmeny:not(.fast) .logo .logo-v { fill: var(--lysgull); }
-.toppmeny:not(.fast) .logo .logo-h { fill: #fff; }
-.logo-lenke:hover .logo { transform: rotate(-5deg) scale(1.05); }
+.logo { display: block; width: auto; height: 4rem; aspect-ratio: 240/116; overflow: visible; transition: transform .35s ease; }
+.logo .logo-bokstaver { fill: currentColor; }
+.logo .logo-strek { fill: none; stroke: var(--gull); stroke-width: 3; stroke-linecap: round; }
+.toppmeny:not(.fast) .logo { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+.toppmeny:not(.fast) .logo .logo-strek { stroke: var(--lysgull); stroke-width: 3.8; }
+.toppmeny:not(.fast) .logo .logo-bokstaver { fill: #fff; }
+.logo-lenke:hover .logo { transform: rotate(-2deg) scale(1.04); }
 
 .hovedmeny ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
 .hovedmeny a {
@@ -162,8 +160,8 @@ a.snart { cursor: not-allowed; opacity: .55; }
   body.meny-apen .hovedmeny { opacity: 1; visibility: visible; }
   body.meny-apen .toppmeny { color: var(--tekst); text-shadow: none; }
   body.meny-apen .toppmeny .logo { filter: none; }
-  body.meny-apen .toppmeny .logo .logo-v { fill: var(--gull); }
-  body.meny-apen .toppmeny .logo .logo-h { fill: var(--tekst); }
+  body.meny-apen .toppmeny .logo .logo-strek { stroke: var(--gull); }
+  body.meny-apen .toppmeny .logo .logo-bokstaver { fill: var(--tekst); }
 }
 
 /* ---------- Forside-hero ---------- */
